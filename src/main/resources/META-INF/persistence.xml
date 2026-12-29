@@ -1,4 +1,33 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<persistence xmlns="https://jakarta.ee/xml/ns/persistence" version="3.0">
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_2.xsd"
+             version="3.2">
+
+    <persistence-unit name="pearlmarket" transaction-type="RESOURCE_LOCAL">
+        <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
+
+        <!-- Clases del modelo -->
+        <class>eus.tartanga.pearlmarket.modelo.Usuario</class>
+        <class>eus.tartanga.pearlmarket.modelo.Comprador</class>
+        <class>eus.tartanga.pearlmarket.modelo.Vendedor</class>
+        <class>eus.tartanga.pearlmarket.modelo.Admin</class>
+        <class>eus.tartanga.pearlmarket.modelo.Permiso</class>
+        <class>eus.tartanga.pearlmarket.modelo.Producto</class>
+        <class>eus.tartanga.pearlmarket.modelo.Compra</class>
+        <class>eus.tartanga.pearlmarket.modelo.Resena</class>
+        <exclude-unlisted-classes>true</exclude-unlisted-classes>
+
+        <properties>
+            <!-- Conexión a MySQL: cambiar usuario y contraseña por los de cada equipo -->
+            <property name="jakarta.persistence.jdbc.driver" value="com.mysql.cj.jdbc.Driver"/>
+            <property name="jakarta.persistence.jdbc.url" value="jdbc:mysql://localhost:3306/pearlmarket?createDatabaseIfNotExist=true"/>
+            <property name="jakarta.persistence.jdbc.user" value="CAMBIAR_USUARIO"/>
+            <property name="jakarta.persistence.jdbc.password" value="CAMBIAR_CONTRASENA"/>
+
+            <!-- Hibernate crea y actualiza las tablas a partir de las clases del modelo -->
+            <property name="hibernate.hbm2ddl.auto" value="update"/>
+        </properties>
+    </persistence-unit>
 
 </persistence>

@@ -1,0 +1,70 @@
+package eus.tartanga.pearlmarket.util;
+
+import java.io.IOException;
+import java.util.function.Consumer;
+import javafx.application.Application;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.image.Image;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
+
+public final class InstanciarEscena extends Application {
+
+    public static <T> T cambiarVista(Stage stage, String ruta, String titulo) throws IOException {
+        FXMLLoader loader = new FXMLLoader(InstanciarEscena.class.getResource(ruta));
+        Parent root = loader.load();
+        if (stage.getScene() == null) {
+            stage.setScene(new Scene(root));
+        } else {
+            stage.getScene().setRoot(root);
+        }
+
+        if (!stage.isShowing()) {
+            stage.show();
+        }
+        stage.setMaximized(true);
+        stage.setTitle(titulo);
+        return loader.getController();
+    }
+
+    public static Stage abrirNuevaVentana(String ruta, String titulo) throws IOException {
+        Stage stage = new Stage();
+        cambiarVista(stage, ruta, titulo);
+        return stage;
+    }
+
+    @Override
+    public void start(Stage stage) throws Exception {
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/view/loginView.fxml"));
+        Scene scene = new Scene(fxmlLoader.load());
+        
+        Image icon = new Image(getClass().getResourceAsStream("/img/icon_app.jpg"));
+        stage.getIcons().add(icon);
+        
+        stage.setTitle("Iniciar sesión");
+        stage.setScene(scene);
+        stage.setMaximized(true);
+        stage.show();
+    }
+   
+    public static <T> T createNewStage(String ruta, String nombreVentana, Consumer<T> configurador) throws IOException {
+        FXMLLoader loader = new FXMLLoader(InstanciarEscena.class.getResource(ruta));
+        Parent root = loader.load();
+
+        T controller = loader.getController();
+        if (configurador != null) {
+            configurador.accept(controller);
+        }
+
+        Stage nuevaVentana = new Stage();
+        nuevaVentana.setTitle(nombreVentana);
+        nuevaVentana.initModality(Modality.APPLICATION_MODAL);
+        nuevaVentana.setScene(new Scene(root));
+        nuevaVentana.showAndWait();
+
+        return controller;
+    }
+    
+}
